@@ -19,22 +19,16 @@ services:
   airflow:
     build: ./airflow
     container_name: airflow-container
+    restart: always
     ports:
       - "8080:8080"
     depends_on:
       - redis
-    environment:
-      - AIRFLOW__CORE__LOAD_EXAMPLES=False
     volumes:
       - ./airflow/dags:/opt/airflow/dags
       - ./processing:/opt/processing
-      - ./part1/data:/opt/part1/data
-      - ./part1/processing:/opt/part1/processing
-
-    command: >
-      bash -c "
-        airflow db init &&
-        airflow users create --username admin --password admin --firstname a --lastname b --role Admin --email admin@example.com &&
-        airflow webserver &
-        airflow scheduler
-      "
+      - ./data:/opt/data
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+    entrypoint: /bin/bash
+    command: "-c 'sleep 5; tail -f /dev/null'"
