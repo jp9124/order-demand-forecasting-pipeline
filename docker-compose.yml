@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+
+  spark:
+    build: ./spark
+    container_name: spark-container
+    volumes:
+      - ./data:/opt/data
+      - ./processing:/opt/processing
+    environment:
+      - SPARK_HOME=/opt/spark
+    command: tail -f /dev/null
+
+  airflow:
+    build: ./airflow
+    container_name: airflow-container
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./processing:/opt/processing
+      - ./part1/data:/opt/part1/data
+      - ./part1/processing:/opt/part1/processing
+
+    command: >
+      bash -c "
+        airflow db init &&
+        airflow users create --username admin --password admin --firstname a --lastname b --role Admin --email admin@example.com &&
+        airflow webserver &
+        airflow scheduler
+      "
