@@ -2,3 +2,4 @@
 part*.*
 .*
 _*
+__pycache__
