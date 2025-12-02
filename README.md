@@ -10,6 +10,7 @@
 | `orders.csv.csv`      | The original dataset|
 | `docker-compose.yml`      | Runs all of the docker containers|
 | `part0.py`      | Code that splits that dataset by day of week|
+| `parts/`      | For presenting parts in their own directories|
 | `README.md`      | hi|
 
 
