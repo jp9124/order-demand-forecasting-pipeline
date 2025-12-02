@@ -1,5 +1,2 @@
 .DS_Store
-part*.*
-.*
-_*
 __pycache__
