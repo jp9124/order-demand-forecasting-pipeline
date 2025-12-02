@@ -1,0 +1,39 @@
+Start docker: docker compose up -d
+
+Part 1:
+Go to spark container:
+docker exec -it spark-container bash
+
+Run the python script in that container:
+python3 /opt/processing/full/aggregate_orders.py
+
+Part 2:
+Go to airflow container:
+docker exec -it airflow-container bash
+
+Set up user:
+airflow db migrate
+airflow users create --username admin --password admin --firstname admin --lastname user --role Admin --email admin@example.com
+
+Run airflow scheduler and webserver:
+airflow scheduler &
+airflow webserver
+
+In http://localhost:8080 sign in as 'admin' with password 'admin'
+
+To demonstrate redis logic:
+docker exec -it assignment3-redis-1 bash
+redis-cli
+DEL orders:last_processed_day
+GET orders:last_processed_day
+
+Part 3:
+In another shell:
+docker exec -it airflow-container bash
+
+To run inference, ex:
+python3 /opt/processing/ml/inference.py 2 14 "bakery desserts"
+
+Part 4:
+docker exec -it airflow-container bash
+python3 /opt/processing/ml/inference_cached.py 2 14 "bakery desserts"

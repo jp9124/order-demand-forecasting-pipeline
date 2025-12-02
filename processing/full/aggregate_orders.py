@@ -1,4 +1,3 @@
-#pip install pyspark
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import expr, col, sum as spark_sum
 
@@ -13,7 +12,6 @@ def main():
     category_cols = [c for c in df.columns if c not in metadata_cols]
 
     # Build stack expression to unpivot
-    # Example result: stack(n, 'catA', catA, 'catB', catB, ...)
     stack_expr = "stack({0}, {1}) as (category, items)".format(
         len(category_cols),
         ",".join([f"'{c}', `{c}`" for c in category_cols])
@@ -29,7 +27,7 @@ def main():
         .groupBy("order_dow", "order_hour_of_day", "category")
         .agg(spark_sum("items").alias("items_count"))
     )
-    # Save output (Spark may write multiple part files)
+    # Save output
     results.write.csv("data/processed/orders.csv", header=True, mode="overwrite")
 
     spark.stop()

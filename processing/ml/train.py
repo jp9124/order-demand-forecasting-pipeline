@@ -33,8 +33,6 @@ def main():
     maxDepth=10
     )
 
-
-
     pipeline = Pipeline(stages=[indexer, assembler, model])
 
     print("Training model...")
@@ -42,10 +40,8 @@ def main():
 
     # Remove previous model if exists
     if os.path.exists(MODEL_PATH):
-        print("Removing old model...")
         os.system(f"rm -rf {MODEL_PATH}")
 
-    print("Saving new model...")
     trained_model.save(MODEL_PATH)
 
     print("Training complete.")
