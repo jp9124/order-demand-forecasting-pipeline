@@ -29,7 +29,6 @@ def main():
         .groupBy("order_dow", "order_hour_of_day", "category")
         .agg(spark_sum("items").alias("items_count"))
     )
-
     # Save output (Spark may write multiple part files)
     results.write.csv("data/processed/orders.csv", header=True, mode="overwrite")
 

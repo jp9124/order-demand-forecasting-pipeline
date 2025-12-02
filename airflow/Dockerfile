@@ -1,9 +1,14 @@
 FROM apache/airflow:2.8.1-python3.10
 
 USER root
-RUN apt-get update && apt-get install -y python3-pip
 
-# Install Spark so Airflow DAGs can trigger spark jobs
-RUN pip3 install pyspark redis
+# Install Java 17
+RUN apt-get update && apt-get install -y default-jdk
 
+# Set JAVA_HOME to the correct directory
+ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-arm64
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
+
+# Install Python packages as airflow user
 USER airflow
+RUN pip install pyspark redis

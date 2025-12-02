@@ -3,8 +3,8 @@ import redis
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import expr, sum as spark_sum
 
-RAW_PATH = "data/incremental/raw/"
-PROCESSED_PATH = "data/incremental/processed/orders.csv"
+RAW_PATH = "/opt/data/incremental/raw/"
+PROCESSED_PATH = "/opt/data/incremental/processed/orders.csv"
 REDIS_KEY = "orders:last_processed_day"
 
 def main():

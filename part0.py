@@ -2,7 +2,7 @@ import os
 import pandas as pd
 
 df = pd.read_csv("orders.csv.csv")
-root = "../part1/data/raw"
+root = "/data/raw"
 os.makedirs(root, exist_ok=True)
 
 # For all dow

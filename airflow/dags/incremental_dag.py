@@ -5,11 +5,10 @@ from datetime import datetime, timedelta
 default_args = {
     "start_date": datetime(2024, 1, 1),
 }
-
 with DAG(
     "incremental_aggregation",
     default_args=default_args,
-    schedule_interval="*/4 * * * * *",   # every 4 seconds
+    schedule_interval=timedelta(seconds=4),   # runs every 4 seconds
     catchup=False,
 ) as dag:
 

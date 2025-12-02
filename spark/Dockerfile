@@ -5,6 +5,6 @@ USER root
 RUN apt-get update && apt-get install -y python3-pip
 
 # Install extra Python libraries you need
-RUN pip3 install pandas redis
+RUN pip3 install pandas redis pyspark
 
 WORKDIR /opt
