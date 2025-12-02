@@ -133,7 +133,7 @@ with all of the data.
 
 ## **Part 3**
 
-Check `ml_training_pipeline` in **[http://localhost:8080](http://localhost:8080)**.
+Unpause `ml_training_pipeline` in **[http://localhost:8080](http://localhost:8080)**.
 `data/models` should come up after a run.
 
 In another shell (exit out of redis container):
@@ -152,7 +152,7 @@ python3 /opt/processing/ml/inference.py 2 14 "bakery desserts"
 
 ## **Part 4**
 
-Check `cache_predictions_pipeline`.
+Unpause `cache_predictions_pipeline`.
 Wait until a run is finished.
 
 In the same shell you ran the inference code with:
