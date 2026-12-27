@@ -1,10 +1,13 @@
-FROM apache/spark:4.1.0-preview4-scala2.13-java21-python3-r-ubuntu
+FROM apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
 
-# Spark image already includes Python and PySpark
 USER root
-RUN apt-get update && apt-get install -y python3-pip
 
-# Install extra Python libraries you need
-RUN pip3 install pandas redis pyspark
+RUN pip install --no-cache-dir \
+    "redis>=5.0,<6" \
+    "fastapi>=0.115,<1" \
+    "uvicorn>=0.30,<1" \
+    "pytest>=8.0,<9" \
+    "httpx>=0.27,<1"
 
 WORKDIR /opt
+ENV PYTHONPATH=/opt
